@@ -981,3 +981,160 @@ body.dark-mode .progress-premium { background-color: #252e3b; border-color: #384
     .mgr-kode { flex-basis: 110px; font-size: 9px; }
     .login-card { border-radius: var(--radius-lg); }
 }
+
+/* ==========================================================================
+   [FIX V12] HIGH-CONTRAST FONT LOCK — SEMUA TEKS DI LATAR GELAP WAJIB TERANG
+   ========================================================================== */
+
+/* 1. TOMBOL PEMILIH TAHUN (Background Gelap Carbon) */
+.tahun-selector,
+.tahun-selector span,
+.tahun-selector div,
+.tahun-selector #tahunAktif,
+.tahun-selector *:not(.fa-calendar-days):not(#ikonTahun) {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.tahun-selector .fa-calendar-days {
+    color: #ff8c3a !important;
+}
+.tahun-selector #ikonTahun {
+    color: #ffb066 !important;
+}
+.tahun-selector:hover,
+.tahun-selector:hover span,
+.tahun-selector.buka,
+.tahun-selector.buka span {
+    color: #ffffff !important;
+}
+
+/* 2. DROPDOWN TAHUN — ITEM AKTIF (Background Gelap Carbon) */
+.tahun-item.aktif,
+.tahun-item.aktif span,
+.tahun-item.aktif div,
+.tahun-item.aktif b,
+.tahun-item.aktif strong,
+.tahun-item.aktif small {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+.tahun-item.aktif .tahun-ket {
+    color: #ffb066 !important; /* Amber terang untuk "✓ DIPANTAU" */
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* 3. DROPDOWN TAHUN — HOVER (Background Gelap Carbon) */
+.tahun-item:hover,
+.tahun-item:hover span,
+.tahun-item:hover div {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+.tahun-item:hover .tahun-ket {
+    color: #ffb066 !important;
+}
+
+/* 4. DROPDOWN TAHUN — ITEM NORMAL (Latar Putih di Light Mode) */
+body:not(.dark-mode) .tahun-item:not(.aktif):not(:hover),
+body:not(.dark-mode) .tahun-item:not(.aktif):not(:hover) span,
+body:not(.dark-mode) .tahun-item:not(.aktif):not(:hover) div {
+    color: #06090e !important;
+    font-weight: 800 !important;
+}
+body:not(.dark-mode) .tahun-item:not(.aktif):not(:hover) .tahun-ket {
+    color: #7a3200 !important;
+    font-weight: 800 !important;
+}
+
+/* 5. SEMUA PERMUKAAN GELAP LAINNYA — KUNCI TEKS TERANG */
+.menu-dropdown-trigger.active,
+.menu-dropdown-trigger.active *,
+.menu-dropdown-trigger:active,
+.menu-dropdown-trigger:active * {
+    color: #ffffff !important;
+}
+.menu-dropdown-trigger.active .bg-white-soft,
+.menu-dropdown-trigger:active .bg-white-soft {
+    color: #06090e !important;
+}
+
+.sidebar-status-box,
+.sidebar-status-box *,
+.sidebar-status-box span,
+.sidebar-status-box div,
+.sidebar-status-box i {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+.status-bar,
+.status-bar span,
+.status-bar div,
+.status-bar p {
+    color: #e6ecf5 !important;
+    font-weight: 700 !important;
+}
+.status-bar #waktuUpdateTerakhir {
+    color: #ff9d52 !important;
+    font-weight: 900 !important;
+}
+
+.table-radar thead th,
+.table-radar thead th *,
+.table-radar thead th span {
+    color: #ffb066 !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Tombol & Badge Gelap / Berwarna */
+.btn-login-navy,
+.btn-login-navy *,
+.btn-danger,
+.btn-danger *,
+.btn-outline-primary:hover,
+.btn-outline-primary:hover *,
+.btn-outline-success:hover,
+.btn-outline-success:hover *,
+.btn-logout-sidebar:hover,
+.btn-logout-sidebar:hover * {
+    color: #ffffff !important;
+}
+
+/* Badge Tahun Utama (Amber/Gold) */
+.badge-tahun-utama,
+.badge-tahun-utama *,
+.badge-tahun-utama span {
+    color: #06090e !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+}
+
+/* 6. PERJELAS SEMUA JUDUL & ANGKA DI MODE TERANG */
+body:not(.dark-mode) h1,
+body:not(.dark-mode) h2,
+body:not(.dark-mode) h3,
+body:not(.dark-mode) h4,
+body:not(.dark-mode) h5,
+body:not(.dark-mode) h6,
+body:not(.dark-mode) .text-heading,
+body:not(.dark-mode) .stat-value,
+body:not(.dark-mode) .section-heading h5,
+body:not(.dark-mode) .section-heading h6 {
+    color: #05080d !important;
+    font-weight: 900 !important;
+    text-shadow: 0 0 0.01px #05080d !important; /* Trik penajam font */
+}
+
+/* [ULTRA-LIGHT MODE] Matikan tekstur background jika perangkat lemah */
+body {
+    background-image: none !important;
+}
+.top-header,
+.sidebar-header {
+    background-image: none !important;
+    background: #ffffff !important;
+}
