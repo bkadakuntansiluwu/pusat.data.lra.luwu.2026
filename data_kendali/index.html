@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Pengawasan LRA | Kabupaten Luwu 2026</title>
+    <title>Dashboard Pengawasan LRA | Kabupaten Luwu</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -17,10 +17,49 @@
 
     <!-- GERBANG LOGIN (PRESISI & AMAN) -->
     <div id="loginGate" class="login-gate-bg">
+        <!-- [V10] Latar seni keuangan premium (SVG murni, tanpa file gambar) -->
+        <svg class="login-bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="lgLangit" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0b2242"/><stop offset="0.55" stop-color="#0e2f57"/><stop offset="1" stop-color="#0a1c33"/>
+                </linearGradient>
+                <linearGradient id="lgGarisEmas" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fcd34d" stop-opacity="0"/><stop offset="0.25" stop-color="#fcd34d" stop-opacity="0.85"/><stop offset="1" stop-color="#5eead4" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="lgAreaEmas" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fcd34d" stop-opacity="0.20"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="rgCahayaBiru" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#3b82f6" stop-opacity="0.26"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="rgCahayaHijau" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#10b981" stop-opacity="0.15"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="ptGridKeuangan" width="72" height="72" patternUnits="userSpaceOnUse">
+                    <path d="M72 0H0V72" fill="none" stroke="#93c5fd" stroke-opacity="0.07" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="1440" height="900" fill="url(#lgLangit)"/>
+            <rect width="1440" height="900" fill="url(#ptGridKeuangan)"/>
+            <circle cx="220" cy="170" r="420" fill="url(#rgCahayaBiru)"/>
+            <circle cx="1250" cy="830" r="480" fill="url(#rgCahayaHijau)"/>
+            <path d="M-40 700 C 160 660, 240 700, 360 640 S 560 560, 700 570 S 900 470, 1040 420 S 1260 330, 1500 240" fill="none" stroke="url(#lgGarisEmas)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-40 700 C 160 660, 240 700, 360 640 S 560 560, 700 570 S 900 470, 1040 420 S 1260 330, 1500 240 L 1500 900 L -40 900 Z" fill="url(#lgAreaEmas)"/>
+            <path d="M-40 780 C 200 760, 320 790, 480 730 S 760 690, 920 640 S 1200 560, 1500 500" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <g fill="#fcd34d" opacity="0.9">
+                <circle cx="360" cy="640" r="5"/><circle cx="700" cy="570" r="5"/><circle cx="1040" cy="420" r="5"/><circle cx="1380" cy="300" r="5"/>
+            </g>
+            <g stroke="#93c5fd" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round">
+                <line x1="120" y1="760" x2="120" y2="840"/><line x1="160" y1="740" x2="160" y2="820"/><line x1="200" y1="780" x2="200" y2="850"/><line x1="240" y1="720" x2="240" y2="800"/>
+            </g>
+            <rect width="1440" height="900" fill="#081426" opacity="0.15"/>
+        </svg>
+
         <div class="login-card">
             <div class="text-center mb-4">         
                 <img src="../img/luwu.png" alt="Logo Kabupaten Luwu" class="login-logo-img">
             </div>
+            <div class="login-eyebrow">PEMERINTAH KABUPATEN LUWU</div>
             <h4 class="fw-bold text-heading mb-2">Selamat Datang</h4>
             <p class="text-muted mb-4" style="font-size: 13px;">Pemantauan Progres Realisasi Anggaran Pemerintah Kabupaten Luwu.</p>
             
@@ -33,7 +72,7 @@
                 <i class="fa-solid fa-right-to-bracket me-2"></i> MASUK SISTEM
             </button>
             <div class="mt-4" style="font-size: 10px; color: var(--text-faint); letter-spacing: 1px;">
-                © 2026 Bidang Akuntansi BKAD 
+                © <span id="loginTahunFooter">2026</span> Bidang Akuntansi BKAD 
             </div>
         </div>
     </div>
@@ -50,7 +89,7 @@
                 <img src="../img/luwu.png" alt="Logo Luwu" class="sidebar-logo">
                 <div class="sidebar-brand-text">
                     <div class="title">DASHBOARD LRA</div>
-                    <div class="subtitle">Kabupaten Luwu 2026</div>
+                    <div class="subtitle">Kabupaten Luwu <span id="sidebarTahunTeks">2026</span></div>
                 </div>
             </div>
 
@@ -81,7 +120,8 @@
                     </div>
                     <i class="fa-solid fa-chevron-down arrow-icon" id="arrow-menuDatabase"></i>
                 </div>
-                <div class="submenu-container" id="menuDatabase">
+                                <div class="submenu-container" id="menuDatabase">
+                    <a href="#" class="submenu-item" onclick="bukaManajemenSkpd()"><i class="fa-solid fa-building-user me-2 text-success"></i> Manajemen SKPD</a>
                     <a href="#" class="submenu-item" onclick="backupTotalDatabase()"><i class="fa-solid fa-cloud-arrow-down me-2 text-info"></i> Backup Data</a>
                     <a href="#" class="submenu-item" onclick="triggerRestoreDatabase()"><i class="fa-solid fa-cloud-arrow-up me-2 text-warning"></i> Restore Data</a>
                 </div>
@@ -116,6 +156,14 @@
                     </div>
                 </div>
                 <div class="header-tools">
+                <!-- [V10] Pemilih tahun anggaran dinamis -->
+                <div class="tahun-selector" id="tahunSelector" onclick="toggleDropdownTahun(event)" title="Pilih tahun anggaran">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span id="teksTahunAktif">2026</span>
+                    <i class="fa-solid fa-chevron-down" id="ikonTahun"></i>
+                    <div class="tahun-dropdown" id="tahunDropdown" onclick="event.stopPropagation()"></div>
+                </div>
+
                     <!-- [INJEKSI TOMBOL ONLINE] -->
                     <button id="btnOnlineSKPD" class="btn btn-outline-success btn-sm d-flex align-items-center gap-2 me-2" onclick="tampilkanDaftarOnline()" style="border-radius: 50px; font-weight: 700; font-family: var(--font-mono); font-size: 11px; padding: 6px 14px; transition: all 0.3s; box-shadow: 0 2px 6px rgba(16,185,129,0.15); background: rgba(16, 185, 129, 0.05);">
                         <span class="status-dot-bar" style="margin: 0; background-color: #10b981; animation: pulse-green 2s infinite;"></span>
@@ -233,6 +281,7 @@
                                 <div class="section-heading"><h5 class="fw-bold m-0 text-heading" style="font-size: 16px;"><i class="fa-solid fa-satellite-dish me-2 text-warning"></i> DAFTAR PROGRES SKPD </h5></div>
                                 <div class="d-flex gap-3 align-items-center w-100-mobile">
                                     <span class="badge bg-success d-none d-sm-block"><i class="fa-solid fa-bolt me-1"></i> Aktif</span>
+                                    <span id="badgeTahunAktif" class="badge-tahun-utama">TAHUN 2026</span>
                                     <input type="text" id="cariSkpd" class="search-box flex-fill" placeholder="Cari nama instansi..." onkeyup="filterRadar()">
                                 </div>
                             </div>
